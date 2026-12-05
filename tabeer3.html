@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تدبير</title>
+<style>
+:root{--a:#7c3aed;--b:#06b6d4;--g:#10b981;--r:#f43f5e;--bg:#0f172a;--c:#1e293b;--t:#f1f5f9;--m:#94a3b8}
+*{box-sizing:border-box;font-family:system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--t);padding-bottom:70px}
+header{padding:18px 14px;letter-spacing:.5px;background:linear-gradient(135deg,var(--a),var(--b));font-size:21px;font-weight:bold}
+.w{padding:10px;max-width:640px;margin:auto}
+.c{animation:u .3s;background:var(--c);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 4px 14px #0005}
+.k{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.k div{border-radius:16px;padding:14px;background:linear-gradient(135deg,var(--a),var(--b))}
+.k div:nth-child(2){background:linear-gradient(135deg,var(--b),var(--g))}
+.k div:nth-child(3){background:linear-gradient(135deg,var(--g),var(--a))}
+.k div:nth-child(4){background:linear-gradient(135deg,var(--r),var(--a))}
+.k small{display:block;opacity:.85;font-size:12px}.k b{font-size:21px}
+input,select{width:100%;padding:10px;margin:4px 0;border-radius:10px;border:1px solid #334155;background:#0f172a;color:var(--t);font-size:16px}
+button{padding:10px 14px;border:0;border-radius:10px;background:var(--a);color:#fff;font-size:15px;margin:3px 0}
+button.x{background:#334155}
+.bar{height:10px;background:#334155;border-radius:6px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--b),var(--g))}
+.r{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #334155;font-size:15px}
+.mo{display:inline-block;width:30%;margin:1.5%;padding:9px 0;text-align:center;border-radius:10px;background:#334155;font-size:13px}
+.mo.y{background:var(--g)}.mo.me{border:2px solid #fbbf24}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#111827;border-top:1px solid #334155}
+nav div{flex:1;text-align:center;padding:10px 0;font-size:12px;color:var(--m)}
+nav div.on{color:#fff;background:linear-gradient(0deg,#7c3aed55,transparent)}
+nav span{display:block;font-size:20px}
+small{color:var(--m)}
+@keyframes u{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.mo{cursor:pointer}[data-t=g]{--a:#059669;--b:#84cc16;--bg:#06201c;--c:#0d3b35}
+[data-t=o]{--a:#f59e0b;--b:#ef4444;--bg:#1c1410;--c:#2e2019}
+[data-t=p]{--a:#ec4899;--b:#8b5cf6;--bg:#1e1030;--c:#2d1b45}
+[data-t=l]{--a:#2563eb;--b:#06b6d4;--bg:#eef2f7;--c:#fff;--t:#0f172a;--m:#64748b}
+[data-t=l] input,[data-t=l] select{background:#f1f5f9;color:#0f172a;border-color:#cbd5e1}
+[data-t=l] nav{background:#fff}[data-t=l] .bar,[data-t=l] .mo{background:#e2e8f0}[data-t=l] .mo.y{color:#fff}
+.th span{display:inline-block;width:42px;height:42px;border-radius:50%;margin:4px;border:3px solid #fff5}
+</style></head><body>
+<header>💎 تدبير</header><div class="w" id="v"></div>
+<nav id="nv"></nav>
+<script>
+var M=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+var D={bal:0,inc:0,jam:[],box:[],exp:[]};
+try{var x=JSON.parse(localStorage.getItem('tb'));if(x)D=x}catch(e){}
+var tab=0,$=function(i){return document.getElementById(i)};
+function sv(){localStorage.setItem('tb',JSON.stringify(D));go()}
+function nw(){var n=new Date();return n.getFullYear()+'-'+(n.getMonth()+1)}
+function mk(st,i){var s=st.split('-'),m=+s[1]-1+i;return(+s[0]+Math.floor(m/12))+'-'+(m%12+1)}
+function ml(k){var s=k.split('-');return M[s[1]-1]+' '+s[0]}function f(n){return Math.round(n).toLocaleString('en')}
+function bar(p){return '<div class="bar"><i style="width:'+Math.min(100,Math.max(0,p))+'%"></i></div>'}
+function g(i){return $(i).value}
+function dt(j,i){var s=j.st.split('-'),d=new Date(+s[0],s[1]-1,(+s[2]||1)+i*j.iv);return d}
+function jk(j,i){if(j.u=='d'){var d=dt(j,i);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}return mk(j.st,i)}
+function jl(j,i){if(j.u=='d'){var d=dt(j,i);return d.getDate()+' '+M[d.getMonth()]}return ml(jk(j,i))}
+function jm(j,i){if(j.u=='d'){var d=dt(j,i);return d.getFullYear()+'-'+(d.getMonth()+1)}return jk(j,i)}
+function jPaid(j){var c=0;for(var i=0;i<j.cnt;i++)if(j.paid[jk(j,i)])c++;return c}
+function sumJ(){var due=0,mon=0,rem=0;D.jam.forEach(function(j){rem+=(j.cnt-jPaid(j))*j.amt;var k=nw();for(var i=0;i<j.cnt;i++)if(jm(j,i)==k){mon+=j.amt;if(!j.paid[jk(j,i)])due+=j.amt}});return{due:due,mon:mon,rem:rem}}
+function spent(){var k=nw(),t=0;D.exp.forEach(function(e){if(e.m==k)t+=e.a});return t}
+function boxT(){var t=0;D.box.forEach(function(b){b.tx.forEach(function(x){t+=x})});return t}
+function gt(t){D.th=t;sv()}
+function go(){document.documentElement.setAttribute('data-t',D.th||'v');
+ var n=['🏠|الرئيسية','🤝|الجمعيات','🏦|الصندوق','🧾|المصروفات'];
+ $('nv').innerHTML=n.map(function(s,i){var p=s.split('|');return '<div class="'+(i==tab?'on':'')+'" onclick="tab='+i+';go()"><span>'+p[0]+'</span>'+p[1]+'</div>'}).join('');
+ $('v').innerHTML=[home,jams,boxes,exps][tab]()}
+function home(){
+ var s=sumJ(),sp=spent(),free=D.bal-s.due;
+ return '<div class="k"><div><small>معايا دلوقتي</small><b>'+f(D.bal)+' ج</b></div><div><small>أقساط الجمعيات الشهر ده</small><b>'+f(s.due)+' ج</b></div><div><small>الصندوق</small><b>'+f(boxT())+' ج</b></div><div><small>مصروف الشهر ده</small><b>'+f(sp)+' ج</b></div></div>'
+ +'<div class="c"><div class="r"><span>يفضلك بعد أقساط الشهر</span><b style="color:#34d399">'+f(free)+' ج</b></div>'
+ +'<div class="r"><span>متبقي عليك في كل الجمعيات</span><b>'+f(s.rem)+' ج</b></div>'
+ +'<div class="r"><span>الدخل الشهري</span><b>'+f(D.inc)+' ج</b></div></div>'
+ +'<div class="c th"><b>🎨 اختار شكلك</b><br><span style="background:linear-gradient(135deg,#7c3aed,#06b6d4)" onclick="gt(\'v\')"></span><span style="background:linear-gradient(135deg,#059669,#84cc16)" onclick="gt(\'g\')"></span><span style="background:linear-gradient(135deg,#f59e0b,#ef4444)" onclick="gt(\'o\')"></span><span style="background:linear-gradient(135deg,#ec4899,#8b5cf6)" onclick="gt(\'p\')"></span><span style="background:linear-gradient(135deg,#2563eb,#fff)" onclick="gt(\'l\')"></span></div>'
+ +'<div class="c"><b>عدّل فلوسك</b><input id="b1" type="number" placeholder="معايا كام دلوقتي" value="'+D.bal+'"><input id="b2" type="number" placeholder="دخلي الشهري" value="'+D.inc+'"><button onclick="D.bal=+g(\'b1\')||0;D.inc=+g(\'b2\')||0;sv()">حفظ</button></div>'}
+function jams(){
+ var h=D.jam.map(function(j,x){var p=jPaid(j),mm='';
+  for(var i=0;i<j.cnt;i++){var k=jk(j,i);mm+='<span class="mo'+(j.paid[k]?' y':'')+(j.me==i+1?' me':'')+'" onclick="D.jam['+x+'].paid[\''+k+'\']=D.jam['+x+'].paid[\''+k+'\']?0:1;sv()">'+(j.paid[k]?'✅ ':'')+jl(j,i)+(j.me==i+1?' 👑':'')+'</span>'}
+  return '<div class="c"><b>🤝 '+j.n+'</b> <small>'+f(j.amt)+' ج × '+j.cnt+(j.u=='d'?' قسط كل '+j.iv+' يوم':' شهر')+'</small>'+bar(p/j.cnt*100)
+  +'<div class="r"><span>دفعت</span><b>'+p+' من '+j.cnt+'</b></div><div class="r"><span>متبقي</span><b>'+f((j.cnt-p)*j.amt)+' ج</b></div>'+(j.me?'<div class="r"><span>👑 دورك تقبض</span><b>'+jl(j,j.me-1)+' ('+f(j.amt*j.cnt)+' ج)</b></div>':'')
+  +'<div>'+mm+'</div><button class="x" onclick="if(confirm(\'حذف؟\')){D.jam.splice('+x+',1);sv()}">حذف</button></div>'}).join('');
+ return h+'<div class="c"><b>➕ جمعية جديدة</b><input id="j1" placeholder="الاسم (مثلا جمعية العمل)"><input id="j2" type="number" placeholder="القسط الشهري"><select id="j6" onchange="jt()"><option value="m">جمعية شهرية</option><option value="d">جمعية بالأيام</option></select><input id="j7" type="number" placeholder="كل كام يوم؟ (مثلا 10)" style="display:none"><input id="j3" type="number" placeholder="عدد الأقساط"><small>تاريخ أول قسط</small><input id="j4" type="date"><input id="j5" type="number" placeholder="دورك في القبض (رقم القسط، اختياري)"><button onclick="addJ()">إضافة</button></div>'}
+function jt(){$('j7').style.display=g('j6')=='d'?'block':'none'}
+function addJ(){var a=+g('j2'),c=+g('j3'),u=g('j6'),iv=+g('j7');if(!g('j1')||!a||!c||!g('j4')||(u=='d'&&!iv))return alert('كمل الاسم والقسط والعدد والتاريخ');
+var p=g('j4').split('-').map(Number);D.jam.push({n:g('j1'),amt:a,cnt:c,u:u,iv:iv,st:u=='d'?p[0]+'-'+p[1]+'-'+p[2]:p[0]+'-'+p[1],me:+g('j5')||0,paid:{}});sv()}
+function boxes(){
+ var h=D.box.map(function(b,x){var t=b.tx.reduce(function(a,c){return a+c},0);
+  return '<div class="c"><b>🏦 '+b.n+'</b>'+(b.goal?bar(t/b.goal*100)+'<small>الهدف '+f(b.goal)+' ج</small>':'')
+  +'<div class="r"><span>الرصيد</span><b style="color:#34d399">'+f(t)+' ج</b></div>'
+  +'<input id="d'+x+'" type="number" placeholder="المبلغ"><button onclick="dep('+x+',1)">+ إيداع</button> <button class="x" onclick="dep('+x+',-1)">− سحب</button> <button class="x" onclick="if(confirm(\'حذف؟\')){D.box.splice('+x+',1);sv()}">حذف</button></div>'}).join('');
+ return h+'<div class="c"><b>➕ صندوق / هدف جديد</b><input id="s1" placeholder="الاسم (طوارئ، موبايل، رحلة...)"><input id="s2" type="number" placeholder="الهدف (اختياري)"><button onclick="if(!g(\'s1\'))return;D.box.push({n:g(\'s1\'),goal:+g(\'s2\')||0,tx:[]});sv()">إضافة</button></div>'}
+function dep(x,s){var a=+g('d'+x);if(!a)return;D.box[x].tx.push(a*s);sv()}
+function exps(){
+ var k=nw(),by={},list='';
+ D.exp.forEach(function(e,i){if(e.m==k){by[e.c]=(by[e.c]||0)+e.a;list='<div class="r" onclick="if(confirm(\'حذف؟\')){D.exp.splice('+i+',1);sv()}"><span>'+e.c+(e.t?' - '+e.t:'')+'</span><b>'+f(e.a)+'</b></div>'+list}});
+ var sm=Object.keys(by).map(function(c){return '<div class="r"><span>'+c+'</span><b>'+f(by[c])+' ج</b></div>'}).join('');
+ return '<div class="c"><b>➕ مصروف جديد</b><input id="e1" type="number" placeholder="المبلغ"><select id="e2"><option>أكل</option><option>مواصلات</option><option>فواتير</option><option>دراسة</option><option>ترفيه</option><option>ملابس</option><option>أخرى</option></select><input id="e3" placeholder="ملاحظة (اختياري)"><button onclick="addE()">حفظ</button></div>'
+ +'<div class="c"><b>ملخص الشهر ('+f(spent())+' ج)</b>'+(sm||'<small>لسه مفيش مصروفات</small>')+'</div><div class="c"><b>آخر العمليات</b> <small>(اضغط للحذف)</small>'+list+'</div>'}
+function addE(){var a=+g('e1');if(!a)return;D.exp.push({a:a,c:g('e2'),t:g('e3'),m:nw()});sv()}
+go();
+</script></body></html>
